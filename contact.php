@@ -1,0 +1,36 @@
+<?php
+// Database connection details
+$servername = "localhost";
+$username = "root";
+$password = "";
+$database ="dbHome";
+
+
+// Create connection
+$conn =mysqli_connect($servername, $username, $password, $database);
+
+// Check connection
+if (!$conn) {
+    die("Connection failed: " .mysqli_connect_error($conn));
+}
+
+// Database creation query
+// Create a table for contact
+$sql = "CREATE TABLE `contact` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `Fullname` VARCHAR(20) NOT NULL,
+    `Emailaddress` VARCHAR(20) UNIQUE NOT NULL,
+    `Message` VARCHAR(225)  NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+)";
+
+$result= mysqli_query($conn, $sql);
+if ($result) {
+    echo "Table 'contact' created successfully.";
+} else {
+    echo "Error creating table: " . $conn->error;
+}
+
+// Close connection
+$conn->close();
+?>
